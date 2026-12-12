@@ -51,9 +51,9 @@ func lastError() error {
 	}
 	switch C.et_dp_last_error_kind() {
 	case C.int32_t(errorKindTimeout):
-		return fmt.Errorf("%w: %s", errTimeout, message)
+		return fmt.Errorf("%w: %s", ErrTimeout, message)
 	case C.int32_t(errorKindClosed):
-		return fmt.Errorf("%w: %s", errClosed, message)
+		return fmt.Errorf("%w: %s", ErrClosed, message)
 	default:
 		return fmt.Errorf("easytier data plane: %s", message)
 	}
