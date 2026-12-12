@@ -20,6 +20,7 @@ const (
 	TypeHysteria           = "hysteria"
 	TypeTor                = "tor"
 	TypeSSH                = "ssh"
+	TypeEasytier           = "easytier"
 	TypeShadowTLS          = "shadowtls"
 	TypeAnyTLS             = "anytls"
 	TypeShadowsocksR       = "shadowsocksr"
@@ -90,6 +91,8 @@ func ProxyDisplayName(proxyType string) string {
 		return "Tor"
 	case TypeSSH:
 		return "SSH"
+	case TypeEasytier:
+		return "EasyTier"
 	case TypeShadowTLS:
 		return "ShadowTLS"
 	case TypeShadowsocksR:
