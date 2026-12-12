@@ -26,7 +26,11 @@ func RegisterOutbound(registry *outbound.Registry) {
 	outbound.Register[option.EasytierOutboundOptions](registry, C.TypeEasytier, NewOutbound)
 }
 
-var _ adapter.Outbound = (*Outbound)(nil)
+var (
+	_ adapter.Outbound = (*Outbound)(nil)
+	// 半关闭：客户端 shutdown(SHUT_WR) 之后还得能读响应，见 Conn.CloseWrite。
+	_ N.WriteCloser = (*Conn)(nil)
+)
 
 // defaultConnectTimeout 是数据面拨号没设超时时用的上限。
 const defaultConnectTimeout = 10 * time.Second

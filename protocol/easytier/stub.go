@@ -16,6 +16,8 @@ func tcpRead(uint64, []byte, time.Duration) (int, error) { return 0, ErrUnsuppor
 
 func tcpWrite(uint64, []byte, time.Duration) (int, error) { return 0, ErrUnsupported }
 
+func tcpShutdownWrite(uint64) error { return ErrUnsupported }
+
 func tcpClose(uint64) error { return ErrUnsupported }
 
 func udpBind(uint16, time.Duration) (uint64, error) { return 0, ErrUnsupported }

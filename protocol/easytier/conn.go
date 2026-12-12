@@ -132,6 +132,18 @@ func (c *Conn) Write(payload []byte) (int, error) {
 	return count, nil
 }
 
+// CloseWrite 半关闭写方向：给对端 FIN，读方向继续。
+//
+// sing-box 在客户端半关闭之后会调用它（route/conn.go 的
+// `finishConnectionCopy`）；没有实现的话那边退化成整条关闭，
+// 已经发出去的请求就等不到响应了。
+func (c *Conn) CloseWrite() error {
+	if c.closed.Load() {
+		return net.ErrClosed
+	}
+	return tcpShutdownWrite(c.handle)
+}
+
 func (c *Conn) Close() error {
 	var err error
 	c.closeOnce.Do(func() {

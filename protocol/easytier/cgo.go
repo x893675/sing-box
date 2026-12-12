@@ -12,6 +12,7 @@ package easytier
 uint64_t et_dp_tcp_connect(const char *host, uint16_t port, uint64_t timeout_ms);
 int32_t  et_dp_tcp_write(uint64_t handle, const uint8_t *buffer, size_t length, uint64_t timeout_ms);
 int32_t  et_dp_tcp_read(uint64_t handle, uint8_t *buffer, size_t length, uint64_t timeout_ms);
+int32_t  et_dp_tcp_shutdown_write(uint64_t handle);
 int32_t  et_dp_tcp_close(uint64_t handle);
 
 uint64_t et_dp_udp_bind(uint16_t port, uint64_t timeout_ms);
@@ -119,6 +120,16 @@ func tcpWrite(handle uint64, payload []byte, timeout time.Duration) (int, error)
 		}
 	})
 	return int(count), err
+}
+
+func tcpShutdownWrite(handle uint64) error {
+	var err error
+	pin(func() {
+		if C.et_dp_tcp_shutdown_write(C.uint64_t(handle)) < 0 {
+			err = lastError()
+		}
+	})
+	return err
 }
 
 func tcpClose(handle uint64) error {
